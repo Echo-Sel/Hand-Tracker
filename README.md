@@ -1,3 +1,7 @@
+## WATCH MY ROBOTIC HAND IN ACTION:
+**https://github.com/user-attachments/assets/4aae49fc-00d9-4c19-a4a2-ec916af79c52**
+
+ 
  ### [Live Demo: Click Here to Open the Hand Tracker](https://echo-sel.github.io/Hand-Tracker/)
 > *Please ensure your webcam is enabled to track hand movements.*
 Web-Based Real-Time Hand & Finger Tracker
@@ -43,4 +47,4 @@ self.fingers = {
 ```
 
 
-Note: This project was initally started in august, 2025 however I did not have a personal github account until May, the initial version of the hand tracker can be found here https://github.com/adham-elshabrawy/Hand-Tracker$0 
+Note: This project was initally started in august, 2025 however I did not have a personal github account until May, the initial version of the hand tracker can be found here https://github.com/adham-elshabrawy/Hand-Tracker$0
