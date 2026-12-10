@@ -1,12 +1,5 @@
 #ONLY WORKS IN GOOGLE CHROME (for now)
 
-##settings near the top, encapsulate concepts in classes, pass settings into class init's but store constants in --done
-
-## restructure fingers + related concepts (i2c, lerp, fingers dict, control) in a class --done 
-## restructure network/wifi --done 
-## restructure tinyweb server app including app.route --dobe 
-## dont use globals with classes, pass in by reference --done 
-## __init isnt necessary, define them as constants within the class --done 
 
 import tinyweb
 import uasyncio
@@ -15,7 +8,7 @@ import time
 import ujson
 import logging
 from machine import Pin, I2C
-import secret #gets wifi stuff from secret.py (not on github)
+import secret #gets wifi stuff from secret.py 
 
 logging.basicConfig(level=logging.INFO) # set to info if not testing (debug while testing)
 #if logging level is greater than info, do print and delete for ui looking thing
@@ -24,16 +17,16 @@ log = logging.getLogger("handctrl")
 
 class HandController:
     # PCA9685 Constants
-    MODE1 = 0x00 ##constant ##dont pass into init
-    PRESCALE = 0xFE ##constant ## dont pass into init
-    LED0_ON_L = 0x06 ##constant  ## dont pass into init
+    MODE1 = 0x00 
+    PRESCALE = 0xFE 
+    LED0_ON_L = 0x06 
 
     min_servo_pulse = 150
     max_servo_pulse = 600
     diff_servo_pulse = max_servo_pulse - min_servo_pulse
 
     #tuning variable for smoothing (0.05 = very slow/smooth, 1 = no smoothing)
-    SMOOTHING_FACTOR = 0.15
+    SMOOTHING_FACTOR = 0.20
 
     def __init__(self, pca9685_address=0x40): ## may change (not constant) ## passed into init
         self.pca9685_address = pca9685_address
@@ -43,14 +36,13 @@ class HandController:
         # Using nested Dicts because Dataclasses are not in MicroPython
         # Note: relying on GIL to handle synchronization/resource sharing of fingers
         self.fingers = { # other state vars - fully closed/open, P I D, previous curernt pos - current pos = rise (D)  running sum - (I)
-            'thumb': {'servo_channel': 9, 'set_point': 0, 'curr_point': 0, 'OTHER_STATE_VARS': []}, ## replicate for fingers
-            'index':  {'servo_channel': 10, 'set_point': 0, 'curr_point': 0},
-            'middle': {'servo_channel': 7,  'set_point': 0, 'curr_point': 0},
-            'ring':   {'servo_channel': 11, 'set_point': 0, 'curr_point': 0},
-            'pinky':  {'servo_channel': 8,  'set_point': 0, 'curr_point': 0},
+            'thumb': {'servo_channel': 15, 'set_point': 0, 'curr_point': 0, 'OTHER_STATE_VARS': []}, ## replicate for fingers
+            'index':  {'servo_channel': 11, 'set_point': 0, 'curr_point': 0},
+            'middle': {'servo_channel': 14,  'set_point': 0, 'curr_point': 0},
+            'ring':   {'servo_channel': 13, 'set_point': 0, 'curr_point': 0},
+            'pinky':  {'servo_channel': 12,  'set_point': 0, 'curr_point': 0},
         }
 
-    #c + v from old servo controller script
     def init_i2c(self):
         log.info("attempting to connect to PCA9685")
         try:
@@ -121,7 +113,7 @@ class WiFiManager:
         self.gateway = gateway
         self.dns = dns
 
-    #same wifi script
+    #connects to wifi using previous values
     def connect_wifi(self):
         wlan = network.WLAN(network.STA_IF)
         wlan.active(True)
