@@ -1,3 +1,7 @@
+## Fully Assembled Final Product!
+<img width="252" height="336" alt="IMG_2899" src="https://github.com/user-attachments/assets/60f0e46b-b5ac-45ed-b98c-b942abaabac3" />
+<img width="252" height="336" alt="IMG_2901" src="https://github.com/user-attachments/assets/f1c2f602-11bc-4498-b793-7f1733120801" />
+
 ## WATCH MY ROBOTIC HAND IN ACTION:
 **https://github.com/user-attachments/assets/4aae49fc-00d9-4c19-a4a2-ec916af79c52**
 
