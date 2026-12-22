@@ -51,4 +51,4 @@ self.fingers = {
 ```
 
 
-Note: This project was initally started in august, 2025 however I did not have a personal github account until May, the initial version of the hand tracker can be found here https://github.com/adham-elshabrawy/Hand-Tracker$0
+Note: This project was initally started in august, 2025 however I did not have a personal github account until May, the initial version of the hand tracker can be found here https://github.com/adham-elshabrawy/Hand-Tracker
